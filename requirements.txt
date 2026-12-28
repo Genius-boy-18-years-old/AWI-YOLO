@@ -1,0 +1,17 @@
+# Install a matched PyTorch, torchvision and MMCV build with compiled ops first.
+torch>=2.0
+torchvision>=0.15
+mmengine>=0.10,<1
+mmcv==2.2.0
+numpy>=1.23
+matplotlib>=3.3
+opencv-python>=4.6
+pillow>=8
+pyyaml>=6
+requests>=2.23
+scipy>=1.4
+tqdm>=4.64
+psutil
+py-cpuinfo
+pandas>=1.5
+ultralytics-thop>=2.0

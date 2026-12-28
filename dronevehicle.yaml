@@ -1,0 +1,24 @@
+train: data/train/train/trainimg
+train_ir: data/train/train/trainimgr
+train_labels: data/train/train/trainlabelr
+val: data/val/val/valimg
+val_ir: data/val/val/valimgr
+val_labels: data/val/val/vallabelr
+channels: 4
+modality: rgb_ir
+label_reference: ir
+box_format: obb
+label_format: dronevehicle_xml
+crop_border: 100
+input_shape: [512, 640]
+expected_crop_shape: [512, 640]
+skip_point_annotations: true
+skip_degenerate_annotations: true
+ignore_classes: ["*"]
+class_aliases:
+  feright_car: freight_car
+  feright car: freight_car
+  feright: freight_car
+  freight car: freight_car
+  truvk: truck
+names: [car, truck, bus, van, freight_car]

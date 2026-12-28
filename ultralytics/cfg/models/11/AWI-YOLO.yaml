@@ -1,0 +1,31 @@
+# AWI-YOLO | VisDrone RGB, horizontal boxes
+nc: 10
+scale: n
+legacy: false
+scales:
+  n: [0.50, 0.25, 1024]
+
+backbone:
+  - [-1, 1, AsymmetricDualBackbone, [256]] # 0: fused P2/P3/P4
+  - [0, 1, Index, [64, 0]] # 1: P2/4
+  - [0, 1, Index, [128, 1]] # 2: P3/8
+  - [0, 1, Index, [128, 2]] # 3: P4/16 after PzConv and SPPF
+
+head:
+  # Top-down PAN from the enhanced P4.
+  - [3, 2, C3k2, [512, False]] # 4: inner P4
+  - [-1, 1, nn.Upsample, [null, 2, nearest]] # 5
+  - [[-1, 2], 1, Concat, [1]] # 6: backbone P3
+  - [-1, 2, C3k2, [256, False]] # 7: inner P3
+  - [-1, 1, nn.Upsample, [null, 2, nearest]] # 8
+  - [[-1, 1], 1, Concat, [1]] # 9: backbone P2
+  - [-1, 2, C3k2, [256, False]] # 10: N2/4
+
+  # Bottom-up PAN through P4.
+  - [-1, 1, WaveIBSDown, [256]] # 11: P2 -> P3
+  - [[-1, 7], 1, Concat, [1]] # 12: inner P3
+  - [-1, 2, C3k2, [256, False]] # 13: N3/8
+  - [-1, 1, WaveIBSDown, [512]] # 14: P3 -> P4
+  - [[-1, 4], 1, Concat, [1]] # 15: inner P4
+  - [-1, 2, C3k2, [512, False]] # 16: N4/16
+  - [[10, 13, 16], 1, RegressionGuidedDetect, [nc]] # 17: P2/P3/P4, strides 4/8/16

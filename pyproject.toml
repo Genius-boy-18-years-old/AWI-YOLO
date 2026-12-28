@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "awi-yolo"
+version = "0.1.0"
+description = "AWI-YOLO based on Ultralytics 8.3.163"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["ultralytics", "ultralytics.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+ultralytics = ["cfg/*.yaml", "cfg/models/11/*.yaml", "cfg/trackers/*.yaml"]
